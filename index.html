@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#2563eb">
+    <title>Oljieavskiljare Journal - Enkel Registrering</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --success-color: #16a34a;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            max-width: 1000px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, var(--primary-color), #3b82f6);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .content-section {
+            padding: 2rem;
+        }
+        
+        .quick-form {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .quick-form h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+        
+        .btn {
+            border-radius: 10px;
+            padding: 1rem 2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            border: none;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: var(--success-color);
+            border: none;
+        }
+        
+        .btn-warning {
+            background: var(--warning-color);
+            border: none;
+        }
+        
+        .table {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table thead {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .table tbody tr:hover {
+            background: #f1f5f9;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .status-ok {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .required-field {
+            color: #dc2626;
+        }
+        
+        .nav-pills .nav-link {
+            margin: 0 0.5rem;
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pills .nav-link.active {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .cloud-info {
+            background: #f0f9ff;
+            border: 1px solid #7dd3fc;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cloud-info h5 {
+            color: #0369a1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .company-info {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .company-info h5 {
+            color: #166534;
+            margin-bottom: 0.5rem;
+        }
+        
+        .add-new-section {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .add-new-section h5 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content-section {
+                padding: 1rem;
+            }
+            
+            .quick-form {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-oil-can me-3"></i>Enkel Journal</h1>
+            <p>Snabb registrering av underhåll och kontroller</p>
+        </div>
+        
+        <!-- Cloud Info -->
+        <div class="content-section">
+            <div class="cloud-info">
+                <h5><i class="fas fa-cloud me-2"></i>Molnetbaserad Applikation</h5>
+                <p class="mb-0">Denna applikation körs på Netlify och data sparas lokalt i din webbläsare. Alla enheter kan använda samma URL för att komma åt sina egna data.</p>
+            </div>
+            
+            <!-- Company Info -->
+            <div class="company-info" id="companyInfoSection">
+                <h5><i class="fas fa-building me-2"></i>Företagsinformation</h5>
+                <div id="companyInfoDisplay">
+                    <p class="mb-0">Ingen företagsinformation registrerad ännu.</p>
+                </div>
+                <button class="btn btn-warning btn-sm mt-2" onclick="showCompanyForm()">
+                    <i class="fas fa-edit me-1"></i>Lägg till/Redigera företagsinfo
+                </button>
+            </div>
+            
+    <!-- Navigation -->
+            <ul class="nav nav-pills nav-fill mb-4" id="mainNav" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="register-tab" data-bs-toggle="pill" data-bs-target="#register" type="button" role="tab">
+                        <i class="fas fa-plus me-2"></i>Registrera
+            </button>
+                    </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="journal-tab" data-bs-toggle="pill" data-bs-target="#journal" type="button" role="tab">
+                        <i class="fas fa-list me-2"></i>Journal
+                    </button>
+                    </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="settings-tab" data-bs-toggle="pill" data-bs-target="#settings" type="button" role="tab">
+                        <i class="fas fa-cog me-2"></i>Inställningar
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="dashboard-tab" data-bs-toggle="pill" data-bs-target="#dashboard" type="button" role="tab">
+                        <i class="fas fa-chart-bar me-2"></i>Översikt
+                    </button>
+                    </li>
+                </ul>
+            
+            <!-- Tab Content -->
+            <div class="tab-content" id="mainTabContent">
+                <!-- Quick Register -->
+                <div class="tab-pane fade show active" id="register" role="tabpanel">
+                    <div class="quick-form">
+                        <h3><i class="fas fa-bolt me-2"></i>Snabb Registrering</h3>
+                        
+                        <form id="quickForm">
+                            <div class="row g-3">
+                                <!-- Datum -->
+                                <div class="col-12">
+                                    <label for="activityDate" class="form-label">Datum <span class="required-field">*</span></label>
+                                    <input type="date" class="form-control" id="activityDate" required>
+            </div>
+                                
+                                                                 <!-- Välj enhet -->
+                                 <div class="col-12">
+                                     <label for="equipmentId" class="form-label">Välj enhet <span class="required-field">*</span></label>
+                                     <div class="input-group">
+                                         <select class="form-select" id="equipmentId" required>
+                                             <option value="">Välj enhet...</option>
+                                         </select>
+                                         <button class="btn btn-outline-danger" type="button" onclick="deleteSelectedEquipment()" title="Ta bort vald enhet">
+                                             <i class="fas fa-trash"></i>
+                                         </button>
+                                </div>
+                                </div>
+                                
+                                <!-- Välj aktivitet -->
+                                <div class="col-12">
+                                    <label for="activityType" class="form-label">Vad har du gjort? <span class="required-field">*</span></label>
+                                    <select class="form-select" id="activityType" required>
+                                        <option value="">Välj aktivitet...</option>
+                                        <option value="kontroll">Kontroll/Inspektion</option>
+                                        <option value="underhall">Underhåll/Rengöring</option>
+                                        <option value="tomning">Tömning</option>
+                                        <option value="reparation">Reparation</option>
+                                        <option value="driftstorning">Driftstörning</option>
+                                        <option value="annat">Annat</option>
+                                    </select>
+                            </div>
+                                
+                                <!-- Välj person -->
+                                <div class="col-12">
+                                    <label for="performedBy" class="form-label">Vem har gjort det? <span class="required-field">*</span></label>
+                                    <select class="form-select" id="performedBy" required>
+                                        <option value="">Välj person...</option>
+                                    </select>
+                        </div>
+                                
+                                <!-- Kommentar -->
+                                <div class="col-12">
+                                    <label for="comments" class="form-label">Kommentar (valfritt)</label>
+                                    <textarea class="form-control" id="comments" rows="3" placeholder="Lägg till kommentar om det behövs..."></textarea>
+                    </div>
+                </div>
+                            
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save me-2"></i>Spara Registrering
+                                </button>
+                                </div>
+                        </form>
+                                </div>
+                            </div>
+                
+                <!-- Journal View -->
+                <div class="tab-pane fade" id="journal" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3><i class="fas fa-list me-2"></i>Journal-poster</h3>
+                        <button class="btn btn-success" onclick="refreshJournal()">
+                            <i class="fas fa-sync-alt me-2"></i>Uppdatera
+                        </button>
+                        </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="journalTable">
+                            <thead>
+                                <tr>
+                                    <th>Datum</th>
+                                    <th>Enhet</th>
+                                    <th>Aktivitet</th>
+                                    <th>Utförd av</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="journalTableBody">
+                                <!-- Data fylls i dynamiskt -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Settings -->
+                <div class="tab-pane fade" id="settings" role="tabpanel">
+                    <h3><i class="fas fa-cog me-2"></i>Inställningar</h3>
+                    
+                    <!-- Add New Equipment -->
+                    <div class="add-new-section">
+                        <h5><i class="fas fa-plus me-2"></i>Lägg till ny enhet</h5>
+                        <form id="addEquipmentForm">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="newEquipmentType" class="form-label">Enhetstyp</label>
+                                    <select class="form-select" id="newEquipmentType" required>
+                                        <option value="">Välj typ...</option>
+                                        <option value="oljieavskiljare">Oljieavskiljare</option>
+                                        <option value="kompressor">Kompressor</option>
+                                        <option value="pump">Pump</option>
+                                        <option value="filter">Filter</option>
+                                        <option value="annat">Annat</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="newEquipmentName" class="form-label">Enhetsnamn</label>
+                                    <input type="text" class="form-control" id="newEquipmentName" placeholder="t.ex. Oljieavskiljare 1 - Garage" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                            </div>
+                        </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Add New Person -->
+                    <div class="add-new-section">
+                        <h5><i class="fas fa-user-plus me-2"></i>Lägg till ny person</h5>
+                        <form id="addPersonForm">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label for="newPersonName" class="form-label">Namn</label>
+                                    <input type="text" class="form-control" id="newPersonName" placeholder="Förnamn Efternamn" required>
+                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="fas fa-plus me-1"></i>Lägg till
+                                    </button>
+                                </div>
+                                </div>
+                        </form>
+            </div>
+
+                                         <!-- Current Lists -->
+                     <div class="row g-4">
+                         <div class="col-md-6">
+                             <div class="card">
+                                 <div class="card-header d-flex justify-content-between align-items-center">
+                                     <h5 class="mb-0"><i class="fas fa-list me-2"></i>Registrerade enheter</h5>
+                                     <button class="btn btn-outline-danger btn-sm" onclick="clearAllEquipment()" title="Ta bort alla egna enheter">
+                                         <i class="fas fa-trash-alt me-1"></i>Rensa alla
+                                     </button>
+                        </div>
+                        <div class="card-body">
+                                     <div id="equipmentList">
+                                         <!-- Equipment list will be populated here -->
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                    <div class="col-md-6">
+                             <div class="card">
+                                 <div class="card-header d-flex justify-content-between align-items-center">
+                                     <h5 class="mb-0"><i class="fas fa-users me-2"></i>Registrerade personer</h5>
+                                     <button class="btn btn-outline-danger btn-sm" onclick="clearAllPersons()" title="Ta bort alla egna personer">
+                                         <i class="fas fa-trash-alt me-1"></i>Rensa alla
+                                     </button>
+                                        </div>
+                                 <div class="card-body">
+                                     <div id="personList">
+                                         <!-- Person list will be populated here -->
+                                    </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+
+                     <!-- Clear All Section -->
+                     <div class="add-new-section">
+                         <h5><i class="fas fa-exclamation-triangle me-2"></i>Rensa allt</h5>
+                         <p class="text-muted mb-3">Varning: Dessa åtgärder går inte att ångra!</p>
+                         <div class="row g-3">
+                             <div class="col-md-3">
+                                 <button class="btn btn-outline-danger w-100" onclick="clearAllEquipment()">
+                                     <i class="fas fa-trash-alt me-2"></i>Rensa alla enheter
+                                 </button>
+                                </div>
+                             <div class="col-md-3">
+                                 <button class="btn btn-outline-danger w-100" onclick="clearAllPersons()">
+                                     <i class="fas fa-user-times me-2"></i>Rensa alla personer
+                                </button>
+                        </div>
+                             <div class="col-md-3">
+                                 <button class="btn btn-outline-warning w-100" onclick="resetToDefaults()">
+                                     <i class="fas fa-undo me-2"></i>Återställ standard
+                                 </button>
+                    </div>
+                             <div class="col-md-3">
+                                 <button class="btn btn-danger w-100" onclick="clearAllData()">
+                                     <i class="fas fa-bomb me-2"></i>Rensa ALLT
+                                 </button>
+                </div>
+                        </div>
+                                </div>
+                            </div>
+                            
+                <!-- Dashboard -->
+                <div class="tab-pane fade" id="dashboard" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card stats-card">
+                                <div class="stats-number" id="totalEntries">0</div>
+                                <div>Totala poster</div>
+                                </div>
+                            </div>
+                        <div class="col-md-4">
+                            <div class="card stats-card">
+                                <div class="stats-number text-success" id="thisMonth">0</div>
+                                <div>Denna månad</div>
+                            </div>
+                            </div>
+                        <div class="col-md-4">
+                            <div class="card stats-card">
+                                <div class="stats-number text-warning" id="totalEquipment">0</div>
+                                <div>Antal enheter</div>
+                </div>
+            </div>
+        </div>
+
+                    <div class="row mt-4">
+                <div class="col-12">
+                            <div class="card">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Snabbguide</h5>
+                        </div>
+                        <div class="card-body">
+                                                                         <h6>Hur använder jag systemet?</h6>
+                                     <ol>
+                                         <li><strong>Lägg till företagsinfo</strong> - Klicka på "Lägg till/Redigera företagsinfo"</li>
+                                         <li><strong>Lägg till enheter och personer</strong> - Gå till "Inställningar"-fliken</li>
+                                         <li><strong>Registrera aktivitet</strong> - Välj datum, enhet, aktivitet och person</li>
+                                         <li><strong>Ta bort enhet</strong> - Välj enhet och klicka på soptunnan-knappen</li>
+                                         <li><strong>Lägg till kommentar</strong> - Om det behövs</li>
+                                         <li><strong>Klicka Spara</strong> - Klart!</li>
+                                     </ol>
+                                    
+                                                                         <h6 class="mt-3">Tips:</h6>
+                                     <ul>
+                                         <li>Du kan lägga till nya enheter och personer när som helst</li>
+                                         <li>Redigera eller ta bort alla enheter/personer med knapparna bredvid</li>
+                                         <li>Standard-enheter och personer kan nu redigeras och tas bort</li>
+                                         <li>Alla data sparas automatiskt i webbläsaren</li>
+                                         <li>Använd "Journal"-fliken för att se alla poster</li>
+                                     </ul>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Company Info Modal -->
+    <div class="modal fade" id="companyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-building me-2"></i>Företagsinformation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                <div class="modal-body">
+                    <form id="companyForm">
+                                    <div class="mb-3">
+                            <label for="companyName" class="form-label">Företagsnamn <span class="required-field">*</span></label>
+                            <input type="text" class="form-control" id="companyName" required>
+                                    </div>
+                                    <div class="mb-3">
+                            <label for="orgNumber" class="form-label">Organisationsnummer</label>
+                            <input type="text" class="form-control" id="orgNumber" placeholder="XXXXXX-XXXX">
+                                    </div>
+                                    <div class="mb-3">
+                            <label for="contactPerson" class="form-label">Kontaktperson</label>
+                            <input type="text" class="form-control" id="contactPerson">
+                                    </div>
+                                    <div class="mb-3">
+                            <label for="phone" class="form-label">Telefon</label>
+                            <input type="tel" class="form-control" id="phone">
+                                    </div>
+                                    <div class="mb-3">
+                            <label for="address" class="form-label">Adress</label>
+                            <input type="text" class="form-control" id="address">
+                            </div>
+                        </form>
+                    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCompanyInfo()">Spara</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Global variables
+        let journalEntries = [];
+        let companyInfo = {};
+        let customEquipment = {};
+        let customPersons = [];
+        
+                 const STORAGE_KEY = 'enkel_journal_data';
+         const COMPANY_KEY = 'company_info';
+         const EQUIPMENT_KEY = 'custom_equipment';
+         const PERSONS_KEY = 'custom_persons';
+         const DEFAULT_EQUIPMENT_KEY = 'default_equipment';
+         const DEFAULT_PERSONS_KEY = 'default_persons';
+        
+                 // Default equipment lists (now editable)
+         let defaultEquipmentLists = {
+             oljieavskiljare: [
+                 'Oljieavskiljare 1 - Huvudbyggnad',
+                 'Oljieavskiljare 2 - Garage',
+                 'Oljieavskiljare 3 - Verkstad',
+                 'Oljieavskiljare 4 - Parkeringsplats'
+             ],
+             kompressor: [
+                 'Kompressor 1 - Verkstad',
+                 'Kompressor 2 - Garage',
+                 'Kompressor 3 - Lager'
+             ],
+             pump: [
+                 'Pump 1 - Vatten',
+                 'Pump 2 - Olja',
+                 'Pump 3 - Kylning'
+             ],
+             filter: [
+                 'Luftfilter 1',
+                 'Oljefilter 1',
+                 'Vattenfilter 1'
+             ],
+             annat: []
+         };
+         
+         // Default persons (now editable)
+         let defaultPersons = [
+             'Johan Andersson',
+             'Maria Svensson',
+             'Erik Johansson',
+             'Anna Lindberg',
+             'Lars Nilsson',
+             'Eva Karlsson'
+         ];
+        
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default
+            document.getElementById('activityDate').valueAsDate = new Date();
+            
+            // Load all data
+            loadAllData();
+            
+            // Setup form submissions
+            document.getElementById('quickForm').addEventListener('submit', handleFormSubmit);
+            document.getElementById('addEquipmentForm').addEventListener('submit', handleAddEquipment);
+            document.getElementById('addPersonForm').addEventListener('submit', handleAddPerson);
+            
+            // Update displays
+            updateCompanyDisplay();
+            updatePersonSelect();
+            updateEquipmentLists();
+            updateListsDisplay();
+        });
+        
+                 // Load all data from localStorage
+         function loadAllData() {
+             try {
+                 // Load journal entries
+                 const stored = localStorage.getItem(STORAGE_KEY);
+                 journalEntries = stored ? JSON.parse(stored) : [];
+                 
+                 // Load company info
+                 const storedCompany = localStorage.getItem(COMPANY_KEY);
+                 companyInfo = storedCompany ? JSON.parse(storedCompany) : {};
+                 
+                 // Load custom equipment
+                 const storedEquipment = localStorage.getItem(EQUIPMENT_KEY);
+                 customEquipment = storedEquipment ? JSON.parse(storedEquipment) : {};
+                 
+                 // Load custom persons
+                 const storedPersons = localStorage.getItem(PERSONS_KEY);
+                 customPersons = storedPersons ? JSON.parse(storedPersons) : [];
+                 
+                 // Load edited default equipment
+                 const storedDefaultEquipment = localStorage.getItem(DEFAULT_EQUIPMENT_KEY);
+                 if (storedDefaultEquipment) {
+                     defaultEquipmentLists = JSON.parse(storedDefaultEquipment);
+                 }
+                 
+                 // Load edited default persons
+                 const storedDefaultPersons = localStorage.getItem(DEFAULT_PERSONS_KEY);
+                 if (storedDefaultPersons) {
+                     defaultPersons = JSON.parse(storedDefaultPersons);
+                 }
+                 
+                 updateDashboard();
+                 updateJournalTable();
+                 
+             } catch (error) {
+                 console.error('Fel vid laddning av data:', error);
+                 journalEntries = [];
+                 companyInfo = {};
+                 customEquipment = {};
+                 customPersons = [];
+             }
+         }
+        
+                 // Save all data to localStorage
+         function saveAllData() {
+             try {
+                 localStorage.setItem(STORAGE_KEY, JSON.stringify(journalEntries));
+                 localStorage.setItem(COMPANY_KEY, JSON.stringify(companyInfo));
+                 localStorage.setItem(EQUIPMENT_KEY, JSON.stringify(customEquipment));
+                 localStorage.setItem(PERSONS_KEY, JSON.stringify(customPersons));
+                 localStorage.setItem(DEFAULT_EQUIPMENT_KEY, JSON.stringify(defaultEquipmentLists));
+                 localStorage.setItem(DEFAULT_PERSONS_KEY, JSON.stringify(defaultPersons));
+             } catch (error) {
+                 console.error('Fel vid sparande:', error);
+                 showAlert('Fel vid sparande av data', 'danger');
+             }
+         }
+        
+        // Get combined equipment lists
+        function getEquipmentLists() {
+            const combined = {};
+            for (const [type, defaultList] of Object.entries(defaultEquipmentLists)) {
+                combined[type] = [...defaultList];
+                if (customEquipment[type]) {
+                    combined[type].push(...customEquipment[type]);
+                }
+            }
+            return combined;
+        }
+        
+        // Get combined person list
+        function getPersonList() {
+            return [...defaultPersons, ...customPersons];
+        }
+        
+                 // Update equipment list (all equipment in one list)
+         function updateEquipmentList() {
+             const equipmentSelect = document.getElementById('equipmentId');
+             const equipmentLists = getEquipmentLists();
+             
+             equipmentSelect.innerHTML = '<option value="">Välj enhet...</option>';
+             
+             // Add all equipment from all types
+             for (const [type, equipment] of Object.entries(equipmentLists)) {
+                 equipment.forEach(equipmentName => {
+                     const option = document.createElement('option');
+                     option.value = equipmentName;
+                     option.textContent = equipmentName;
+                     equipmentSelect.appendChild(option);
+                 });
+             }
+         }
+        
+        // Update person select
+        function updatePersonSelect() {
+            const personSelect = document.getElementById('performedBy');
+            const personList = getPersonList();
+            
+            personSelect.innerHTML = '<option value="">Välj person...</option>';
+            
+            personList.forEach(person => {
+                const option = document.createElement('option');
+                option.value = person;
+                option.textContent = person;
+                personSelect.appendChild(option);
+            });
+        }
+        
+        // Update equipment lists (for settings)
+        function updateEquipmentLists() {
+            const equipmentLists = getEquipmentLists();
+            // This will be used when updating the equipment dropdowns
+        }
+        
+                 // Update lists display in settings
+         function updateListsDisplay() {
+             const equipmentLists = getEquipmentLists();
+             const personList = getPersonList();
+             
+             // Update equipment list
+             const equipmentListDiv = document.getElementById('equipmentList');
+             let equipmentHtml = '';
+             
+             for (const [type, equipment] of Object.entries(equipmentLists)) {
+                 if (equipment.length > 0) {
+                     equipmentHtml += `<h6 class="text-primary">${type.charAt(0).toUpperCase() + type.slice(1)}</h6>`;
+                     equipmentHtml += '<ul class="list-unstyled">';
+                     equipment.forEach((item, index) => {
+                         const isCustom = customEquipment[type] && customEquipment[type].includes(item);
+                         const isDefault = defaultEquipmentLists[type] && defaultEquipmentLists[type].includes(item);
+                         
+                                                   let editButtons = '';
+                          if (isCustom) {
+                              editButtons = `<div class="btn-group btn-group-sm ms-2">
+                                  <button class="btn btn-outline-primary btn-sm" onclick="editEquipment('${type}', ${index}, '${item}')">
+                                      <i class="fas fa-edit"></i>
+                                </button>
+                                  <button class="btn btn-outline-danger btn-sm" onclick="deleteEquipment('${type}', ${index}, '${item}')">
+                                      <i class="fas fa-trash"></i>
+                                    </button>
+                              </div>`;
+                          } else if (isDefault) {
+                              editButtons = `<div class="btn-group btn-group-sm ms-2">
+                                  <button class="btn btn-outline-primary btn-sm" onclick="editDefaultEquipment('${type}', ${index}, '${item}')">
+                                      <i class="fas fa-edit"></i>
+                        </button>
+                                  <button class="btn btn-outline-danger btn-sm" onclick="deleteDefaultEquipment('${type}', ${index}, '${item}')">
+                                      <i class="fas fa-trash"></i>
+                                  </button>
+                              </div>`;
+                          }
+                         
+                         equipmentHtml += `<li class="d-flex justify-content-between align-items-center mb-1">
+                             <span><i class="fas fa-circle text-success me-2"></i>${item}</span>
+                             ${editButtons}
+                         </li>`;
+                     });
+                     equipmentHtml += '</ul>';
+                 }
+             }
+             
+             equipmentListDiv.innerHTML = equipmentHtml || '<p class="text-muted">Inga enheter registrerade ännu.</p>';
+             
+             // Update person list
+             const personListDiv = document.getElementById('personList');
+             let personHtml = '';
+             
+             if (personList.length > 0) {
+                 personList.forEach((person, index) => {
+                     const isCustom = customPersons.includes(person);
+                     const isDefault = defaultPersons.includes(person);
+                     
+                                           let editButtons = '';
+                      if (isCustom) {
+                          editButtons = `<div class="btn-group btn-group-sm ms-2">
+                              <button class="btn btn-outline-primary btn-sm" onclick="editPerson(${index}, '${person}')">
+                                  <i class="fas fa-edit"></i>
+                            </button>
+                              <button class="btn btn-outline-danger btn-sm" onclick="deletePerson(${index}, '${person}')">
+                                  <i class="fas fa-trash"></i>
+                            </button>
+                          </div>`;
+                      } else if (isDefault) {
+                          editButtons = `<div class="btn-group btn-group-sm ms-2">
+                              <button class="btn btn-outline-primary btn-sm" onclick="editDefaultPerson(${index}, '${person}')">
+                                  <i class="fas fa-edit"></i>
+                            </button>
+                              <button class="btn btn-outline-danger btn-sm" onclick="deleteDefaultPerson(${index}, '${person}')">
+                                  <i class="fas fa-trash"></i>
+                              </button>
+                          </div>`;
+                      }
+                     
+                     personHtml += `<div class="d-flex justify-content-between align-items-center mb-2">
+                         <span><i class="fas fa-user text-primary me-2"></i>${person}</span>
+                         ${editButtons}
+                     </div>`;
+                 });
+             } else {
+                 personHtml = '<p class="text-muted">Inga personer registrerade ännu.</p>';
+             }
+             
+             personListDiv.innerHTML = personHtml;
+         }
+        
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+                         const formData = {
+                 activityDate: document.getElementById('activityDate').value,
+                 equipmentId: document.getElementById('equipmentId').value,
+                 activityType: document.getElementById('activityType').value,
+                 performedBy: document.getElementById('performedBy').value,
+                 comments: document.getElementById('comments').value
+             };
+             
+             // Determine equipment type from equipment name
+             const equipmentLists = getEquipmentLists();
+             for (const [type, equipment] of Object.entries(equipmentLists)) {
+                 if (equipment.includes(formData.equipmentId)) {
+                     formData.equipmentType = type;
+                     break;
+                 }
+             }
+            
+            // Add timestamp and ID
+            formData.timestamp = new Date().toISOString();
+            formData.id = journalEntries.length + 1;
+            
+            // Add to entries
+            journalEntries.push(formData);
+            
+            // Save to localStorage
+            saveAllData();
+            
+            // Clear form
+            document.getElementById('quickForm').reset();
+            document.getElementById('activityDate').valueAsDate = new Date();
+            
+            // Show success message
+            showAlert('Registrering sparad framgångsrikt!', 'success');
+            
+            // Update display
+            updateDashboard();
+            updateJournalTable();
+            
+            // Switch to journal tab
+            bootstrap.Tab.getOrCreateInstance(document.getElementById('journal-tab')).show();
+        }
+        
+        // Handle add equipment
+        function handleAddEquipment(e) {
+            e.preventDefault();
+            
+            const type = document.getElementById('newEquipmentType').value;
+            const name = document.getElementById('newEquipmentName').value.trim();
+            
+            if (!type || !name) {
+                showAlert('Fyll i både typ och namn', 'warning');
+                return;
+            }
+            
+            // Initialize array if it doesn't exist
+            if (!customEquipment[type]) {
+                customEquipment[type] = [];
+            }
+            
+            // Add new equipment
+            customEquipment[type].push(name);
+            
+            // Save and update
+            saveAllData();
+            updateEquipmentList();
+            updateListsDisplay();
+            
+            // Clear form
+            document.getElementById('addEquipmentForm').reset();
+            
+            showAlert(`Enhet "${name}" tillagd!`, 'success');
+        }
+        
+        // Handle add person
+        function handleAddPerson(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('newPersonName').value.trim();
+            
+            if (!name) {
+                showAlert('Fyll i namn', 'warning');
+                return;
+            }
+            
+            if (getPersonList().includes(name)) {
+                showAlert('Personen finns redan', 'warning');
+                return;
+            }
+            
+            // Add new person
+            customPersons.push(name);
+            
+            // Save and update
+            saveAllData();
+            updatePersonSelect();
+            updateListsDisplay();
+            
+            // Clear form
+            document.getElementById('addPersonForm').reset();
+            
+            showAlert(`Person "${name}" tillagd!`, 'success');
+        }
+        
+        // Show company form
+        function showCompanyForm() {
+            // Populate form with existing data
+            document.getElementById('companyName').value = companyInfo.name || '';
+            document.getElementById('orgNumber').value = companyInfo.orgNumber || '';
+            document.getElementById('contactPerson').value = companyInfo.contactPerson || '';
+            document.getElementById('phone').value = companyInfo.phone || '';
+            document.getElementById('address').value = companyInfo.address || '';
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('companyModal'));
+            modal.show();
+        }
+        
+        // Save company info
+        function saveCompanyInfo() {
+            companyInfo = {
+                name: document.getElementById('companyName').value,
+                orgNumber: document.getElementById('orgNumber').value,
+                contactPerson: document.getElementById('contactPerson').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value
+            };
+            
+            saveAllData();
+            updateCompanyDisplay();
+            
+            // Hide modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('companyModal'));
+            modal.hide();
+            
+            showAlert('Företagsinformation sparad!', 'success');
+        }
+        
+        // Update company display
+        function updateCompanyDisplay() {
+            const displayDiv = document.getElementById('companyInfoDisplay');
+            
+            if (companyInfo.name) {
+                let html = `<strong>${companyInfo.name}</strong>`;
+                if (companyInfo.orgNumber) {
+                    html += `<br><small>Org.nr: ${companyInfo.orgNumber}</small>`;
+                }
+                if (companyInfo.contactPerson) {
+                    html += `<br><small>Kontakt: ${companyInfo.contactPerson}`;
+                    if (companyInfo.phone) {
+                        html += ` | Tel: ${companyInfo.phone}`;
+                    }
+                    html += '</small>';
+                }
+                if (companyInfo.address) {
+                    html += `<br><small>Adress: ${companyInfo.address}</small>`;
+                }
+                displayDiv.innerHTML = html;
+            } else {
+                displayDiv.innerHTML = '<p class="mb-0">Ingen företagsinformation registrerad ännu.</p>';
+            }
+        }
+        
+        // Update dashboard statistics
+        function updateDashboard() {
+            document.getElementById('totalEntries').textContent = journalEntries.length;
+            
+            // Count this month's entries
+            const thisMonth = new Date().getMonth();
+            const thisYear = new Date().getFullYear();
+            const monthlyEntries = journalEntries.filter(entry => {
+                const entryDate = new Date(entry.activityDate);
+                return entryDate.getMonth() === thisMonth && entryDate.getFullYear() === thisYear;
+            });
+            document.getElementById('thisMonth').textContent = monthlyEntries.length;
+            
+            // Count unique equipment
+            const uniqueEquipment = new Set(journalEntries.map(entry => entry.equipmentId));
+            document.getElementById('totalEquipment').textContent = uniqueEquipment.size;
+        }
+        
+        // Update journal table
+        function updateJournalTable() {
+            const tbody = document.getElementById('journalTableBody');
+            tbody.innerHTML = '';
+            
+            // Sort entries by date (newest first)
+            const sortedEntries = [...journalEntries].sort((a, b) => new Date(b.activityDate) - new Date(a.activityDate));
+            
+            sortedEntries.forEach(entry => {
+                const row = document.createElement('tr');
+                
+                const activityTypeText = getActivityTypeText(entry.activityType);
+                
+                row.innerHTML = `
+                    <td>${new Date(entry.activityDate).toLocaleDateString('sv-SE')}</td>
+                    <td><strong>${entry.equipmentId}</strong><br><small class="text-muted">${entry.equipmentType}</small></td>
+                    <td><span class="status-badge status-ok">${activityTypeText}</span></td>
+                    <td>${entry.performedBy}</td>
+                    <td><span class="status-badge status-ok">Komplett</span></td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Get activity type text in Swedish
+        function getActivityTypeText(activityType) {
+            const types = {
+                'kontroll': 'Kontroll',
+                'underhall': 'Underhåll',
+                'tomning': 'Tömning',
+                'reparation': 'Reparation',
+                'driftstorning': 'Driftstörning',
+                'annat': 'Annat'
+            };
+            return types[activityType] || activityType;
+        }
+        
+        // Refresh journal
+        function refreshJournal() {
+            loadAllData();
+            showAlert('Journal uppdaterad', 'success');
+        }
+        
+                 // Edit equipment
+         function editEquipment(type, index, currentName) {
+             const newName = prompt(`Redigera enhet "${currentName}":`, currentName);
+             if (newName && newName.trim() && newName !== currentName) {
+                 // Find the custom equipment index
+                 const customIndex = customEquipment[type].indexOf(currentName);
+                 if (customIndex !== -1) {
+                     customEquipment[type][customIndex] = newName.trim();
+                     saveAllData();
+                     updateEquipmentList();
+                     updateListsDisplay();
+                     showAlert(`Enhet uppdaterad till "${newName.trim()}"`, 'success');
+                 }
+             }
+         }
+         
+         // Delete equipment
+         function deleteEquipment(type, index, name) {
+             if (confirm(`Är du säker på att du vill ta bort "${name}"?`)) {
+                 // Find and remove from custom equipment
+                 const customIndex = customEquipment[type].indexOf(name);
+                 if (customIndex !== -1) {
+                     customEquipment[type].splice(customIndex, 1);
+                     saveAllData();
+                     updateEquipmentList();
+                     updateListsDisplay();
+                     showAlert(`Enhet "${name}" borttagen`, 'success');
+                 }
+             }
+         }
+         
+         // Edit person
+         function editPerson(index, currentName) {
+             const newName = prompt(`Redigera person "${currentName}":`, currentName);
+             if (newName && newName.trim() && newName !== currentName) {
+                 // Find the custom person index
+                 const customIndex = customPersons.indexOf(currentName);
+                 if (customIndex !== -1) {
+                     customPersons[customIndex] = newName.trim();
+                     saveAllData();
+                     updatePersonSelect();
+                     updateListsDisplay();
+                     showAlert(`Person uppdaterad till "${newName.trim()}"`, 'success');
+                 }
+             }
+         }
+         
+         // Delete person
+         function deletePerson(index, name) {
+             if (confirm(`Är du säker på att du vill ta bort "${name}"?`)) {
+                 // Find and remove from custom persons
+                 const customIndex = customPersons.indexOf(name);
+                 if (customIndex !== -1) {
+                     customPersons.splice(customIndex, 1);
+                     saveAllData();
+                     updatePersonSelect();
+                     updateListsDisplay();
+                     showAlert(`Person "${name}" borttagen`, 'success');
+                 }
+             }
+         }
+         
+         // Clear all custom equipment
+         function clearAllEquipment() {
+             const customEquipmentCount = Object.values(customEquipment).reduce((total, arr) => total + arr.length, 0);
+             
+             if (customEquipmentCount === 0) {
+                 showAlert('Inga egna enheter att ta bort', 'info');
+                 return;
+             }
+             
+             if (confirm(`Är du säker på att du vill ta bort alla ${customEquipmentCount} egna enheter? Detta går inte att ångra.`)) {
+                 customEquipment = {};
+                 saveAllData();
+                 updateEquipmentList();
+                 updateListsDisplay();
+                 showAlert('Alla egna enheter har tagits bort', 'success');
+             }
+         }
+         
+         // Clear all custom persons
+         function clearAllPersons() {
+             if (customPersons.length === 0) {
+                 showAlert('Inga egna personer att ta bort', 'info');
+                 return;
+             }
+             
+             if (confirm(`Är du säker på att du vill ta bort alla ${customPersons.length} egna personer? Detta går inte att ångra.`)) {
+                 customPersons = [];
+                 saveAllData();
+                 updatePersonSelect();
+                 updateListsDisplay();
+                 showAlert('Alla egna personer har tagits bort', 'success');
+             }
+         }
+         
+         // Edit default equipment
+         function editDefaultEquipment(type, index, currentName) {
+             const newName = prompt(`Redigera standard-enhet "${currentName}":`, currentName);
+             if (newName && newName.trim() && newName !== currentName) {
+                 // Find the default equipment index
+                 const defaultIndex = defaultEquipmentLists[type].indexOf(currentName);
+                 if (defaultIndex !== -1) {
+                     defaultEquipmentLists[type][defaultIndex] = newName.trim();
+                     saveAllData();
+                     updateEquipmentList();
+                     updateListsDisplay();
+                     showAlert(`Standard-enhet uppdaterad till "${newName.trim()}"`, 'success');
+                 }
+             }
+         }
+         
+         // Edit default person
+         function editDefaultPerson(index, currentName) {
+             const newName = prompt(`Redigera standard-person "${currentName}":`, currentName);
+             if (newName && newName.trim() && newName !== currentName) {
+                 // Find the default person index
+                 const defaultIndex = defaultPersons.indexOf(currentName);
+                 if (defaultIndex !== -1) {
+                     defaultPersons[defaultIndex] = newName.trim();
+                     saveAllData();
+                     updatePersonSelect();
+                     updateListsDisplay();
+                     showAlert(`Standard-person uppdaterad till "${newName.trim()}"`, 'success');
+                 }
+             }
+         }
+         
+         // Delete default equipment
+         function deleteDefaultEquipment(type, index, name) {
+             if (confirm(`Är du säker på att du vill ta bort standard-enhet "${name}"?`)) {
+                 // Find and remove from default equipment
+                 const defaultIndex = defaultEquipmentLists[type].indexOf(name);
+                 if (defaultIndex !== -1) {
+                     defaultEquipmentLists[type].splice(defaultIndex, 1);
+                     saveAllData();
+                     updateEquipmentList();
+                     updateListsDisplay();
+                     showAlert(`Standard-enhet "${name}" borttagen`, 'success');
+                 }
+             }
+         }
+         
+         // Delete specific equipment (from any type)
+         function deleteSpecificEquipment(name) {
+             if (confirm(`Är du säker på att du vill ta bort enhet "${name}"?`)) {
+                 let deleted = false;
+                 
+                 // Check in default equipment
+                 for (const [type, equipment] of Object.entries(defaultEquipmentLists)) {
+                     const index = equipment.indexOf(name);
+                     if (index !== -1) {
+                         defaultEquipmentLists[type].splice(index, 1);
+                         deleted = true;
+                         break;
+                     }
+                 }
+                 
+                 // Check in custom equipment
+                 if (!deleted) {
+                     for (const [type, equipment] of Object.entries(customEquipment)) {
+                         const index = equipment.indexOf(name);
+                         if (index !== -1) {
+                             customEquipment[type].splice(index, 1);
+                             deleted = true;
+                             break;
+                         }
+                     }
+                 }
+                 
+                 if (deleted) {
+                     saveAllData();
+                     updateEquipmentList();
+                     updateListsDisplay();
+                     showAlert(`Enhet "${name}" borttagen`, 'success');
+                 }
+             }
+         }
+         
+         // Delete selected equipment from form
+         function deleteSelectedEquipment() {
+             const selectedEquipment = document.getElementById('equipmentId').value;
+             if (!selectedEquipment) {
+                 showAlert('Välj först en enhet att ta bort', 'warning');
+                 return;
+             }
+             
+             deleteSpecificEquipment(selectedEquipment);
+             
+             // Clear the selection
+             document.getElementById('equipmentId').value = '';
+         }
+         
+         // Delete default person
+         function deleteDefaultPerson(index, name) {
+             if (confirm(`Är du säker på att du vill ta bort standard-person "${name}"?`)) {
+                 // Find and remove from default persons
+                 const defaultIndex = defaultPersons.indexOf(name);
+                 if (defaultIndex !== -1) {
+                     defaultPersons.splice(defaultIndex, 1);
+                     saveAllData();
+                     updatePersonSelect();
+                     updateListsDisplay();
+                     showAlert(`Standard-person "${name}" borttagen`, 'success');
+                 }
+             }
+         }
+         
+         // Reset to original defaults
+         function resetToDefaults() {
+             if (confirm('Är du säker på att du vill återställa alla standard-enheter och personer till ursprungsversionen? Detta kommer att åsidosätta alla ändringar du gjort.')) {
+                 // Reset equipment to original defaults
+                 defaultEquipmentLists = {
+                     oljieavskiljare: [
+                         'Oljieavskiljare 1 - Huvudbyggnad',
+                         'Oljieavskiljare 2 - Garage',
+                         'Oljieavskiljare 3 - Verkstad',
+                         'Oljieavskiljare 4 - Parkeringsplats'
+                     ],
+                     kompressor: [
+                         'Kompressor 1 - Verkstad',
+                         'Kompressor 2 - Garage',
+                         'Kompressor 3 - Lager'
+                     ],
+                     pump: [
+                         'Pump 1 - Vatten',
+                         'Pump 2 - Olja',
+                         'Pump 3 - Kylning'
+                     ],
+                     filter: [
+                         'Luftfilter 1',
+                         'Oljefilter 1',
+                         'Vattenfilter 1'
+                     ],
+                     annat: []
+                 };
+                 
+                 // Reset persons to original defaults
+                 defaultPersons = [
+                     'Johan Andersson',
+                     'Maria Svensson',
+                     'Erik Johansson',
+                     'Anna Lindberg',
+                     'Lars Nilsson',
+                     'Eva Karlsson'
+                 ];
+                 
+                 // Save and update
+                 saveAllData();
+                 updatePersonSelect();
+                 updateEquipmentList();
+                 updateListsDisplay();
+                 
+                 showAlert('Standard-enheter och personer har återställts till ursprungsversionen!', 'success');
+             }
+         }
+         
+         // Clear all data (nuclear option)
+         function clearAllData() {
+             const totalEntries = journalEntries.length;
+             const customEquipmentCount = Object.values(customEquipment).reduce((total, arr) => total + arr.length, 0);
+             const customPersonsCount = customPersons.length;
+             const hasCompanyInfo = Object.keys(companyInfo).length > 0;
+             
+             let message = 'Är du säker på att du vill rensa ALLT?\n\n';
+             message += `Detta kommer att ta bort:\n`;
+             message += `• ${totalEntries} journal-poster\n`;
+             message += `• ${customEquipmentCount} egna enheter\n`;
+             message += `• ${customPersonsCount} egna personer\n`;
+             if (hasCompanyInfo) message += `• Företagsinformation\n`;
+             message += `\nDetta går INTE att ångra!`;
+             
+             if (confirm(message)) {
+                 // Clear everything
+                 journalEntries = [];
+                 customEquipment = {};
+                 customPersons = [];
+                 companyInfo = {};
+                 
+                 // Save empty data
+                 saveAllData();
+                 
+                 // Update all displays
+                 updateCompanyDisplay();
+                 updatePersonSelect();
+                 updateEquipmentList();
+                 updateListsDisplay();
+                 updateDashboard();
+                 updateJournalTable();
+                 
+                 showAlert('Allt data har rensats!', 'success');
+             }
+         }
+         
+         // Show alert message
+         function showAlert(message, type) {
+             // Remove existing alerts
+             const existingAlerts = document.querySelectorAll('.alert');
+             existingAlerts.forEach(alert => alert.remove());
+             
+             // Create new alert
+             const alertDiv = document.createElement('div');
+             alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+             alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+             alertDiv.innerHTML = `
+                 ${message}
+                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+             `;
+             
+             document.body.appendChild(alertDiv);
+             
+             // Auto-remove after 5 seconds
+             setTimeout(() => {
+                 if (alertDiv.parentNode) {
+                     alertDiv.remove();
+                 }
+             }, 5000);
+         }
+    </script>
+</body>
+</html> 
